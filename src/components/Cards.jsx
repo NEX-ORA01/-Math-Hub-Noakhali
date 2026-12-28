@@ -8,7 +8,7 @@ export function GroundCard({ g, onOpen }) {
   return (
     <SpotlightCard theme="light" spotlightColor="#10b981" className="card">
       <div className={`pitch pitch-${g.type}`}>
-        {g.photos?.[0] && <img src={g.photos[0]} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />}
+        {g.photos?.[0] && <img src={g.photos[0]} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />}
         <span className="badge">{types[g.type] || g.type}</span>
       </div>
       <div className="card-body">
@@ -26,10 +26,11 @@ export function GroundCard({ g, onOpen }) {
 }
 
 export function ChallengeCard({ c }) {
+  const past = c.date && new Date(`${c.date}T23:59:59`) < new Date();
   return (
     <SpotlightCard theme="light" spotlightColor="#f97316" className="card">
       <div className="card-body">
-        <span className="open"><Trophy size={14} aria-hidden="true" />খোলা চ্যালেঞ্জ</span>
+        <span className={past ? 'open past' : 'open'}><Trophy size={14} aria-hidden="true" />{past ? 'তারিখ পার হয়েছে' : 'খোলা চ্যালেঞ্জ'}</span>
         <h3>{c.teamName}</h3>
         <p className="meta">{types[c.type] || c.type}</p>
         <p className="meta"><MapPin size={16} aria-hidden="true" />{c.upazila}{c.ground && ` • ${c.ground}`}</p>

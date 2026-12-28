@@ -13,7 +13,7 @@ export default function Detail({ ground: g, onClose }) {
         <button className="icon-btn close" onClick={() => ref.current.close()} aria-label="বন্ধ করুন"><X /></button>
         <h2 id="detail-title">{g.name}</h2>
         {g.photos?.length > 0 && (
-          <div className="photos">{g.photos.map((p, i) => <img key={i} src={p} alt={`${g.name} ছবি ${i + 1}`} onError={(e) => e.currentTarget.remove()} />)}</div>
+          <div className="photos">{g.photos.map((p, i) => <img key={i} src={p} alt={`${g.name} ছবি ${i + 1}`} onError={(e) => { e.currentTarget.style.display = 'none'; }} />)}</div>
         )}
         <dl>
           <dt>ধরন</dt><dd>{types[g.type] || g.type}</dd>
