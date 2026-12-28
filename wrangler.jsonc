@@ -1,0 +1,5 @@
+{
+  "name": "math-hub-noakhali",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}
